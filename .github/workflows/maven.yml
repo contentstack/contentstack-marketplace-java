@@ -12,7 +12,7 @@ on:
   push:
     branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "development" ]
 
 jobs:
   build:
@@ -29,8 +29,11 @@ jobs:
         java-version: '11'
         distribution: 'temurin'
         cache: maven
-    - name: Build with Maven
-      run: mvn -B package --file pom.xml
+    - name: Build and unit tests (no network needed)
+      # The build itself ignores failing tests (pom.xml); a check must not
+      run: mvn -B package --file pom.xml -Dmaven.test.failure.ignore=false -DexcludedGroups=integration
+    - name: Integration tests (the real Contentstack API)
+      run: mvn -B test -Dmaven.test.failure.ignore=false -Dgroups=integration
 
     # Optional: Uploads the full dependency graph to GitHub to improve the quality of Dependabot alerts this repository can receive
     - name: Update dependency graph

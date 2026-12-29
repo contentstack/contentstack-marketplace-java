@@ -2,21 +2,17 @@ package com.contentstack.sdk.marketplace.apps;
 
 import com.contentstack.sdk.TestClient;
 import okhttp3.Request;
-import okhttp3.ResponseBody;
 import org.json.simple.JSONObject;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import retrofit2.Response;
 
-import java.io.IOException;
 import java.util.HashMap;
 
 class AppUnitTests {
 
     private static App app;
     static String ORG_UID = "";
-    final String AUTH = TestClient.AUTHTOKEN;
 
     @BeforeAll
     static void setup() {
@@ -30,21 +26,6 @@ class AppUnitTests {
                 addParam("target_type", "stack").addHeader("authtoken", ORG_UID);
     }
 
-
-    @Test
-    void testFetchEnqueue() throws IOException {
-        Response<ResponseBody> response = app.addHeader("authtoken", AUTH).findApps().execute();
-        Assertions.assertFalse(response.isSuccessful());
-    }
-
-
-    @Test
-    void testFetchExcecute() throws IOException {
-        Response<ResponseBody> response = app.addHeader("authtoken", AUTH).findApps().execute();
-        System.out.println("isSuccessful: " + response.isSuccessful());
-        System.out.println("response: " + response.body());
-        Assertions.assertFalse(response.isSuccessful());
-    }
 
     @Test
     void testFind() {

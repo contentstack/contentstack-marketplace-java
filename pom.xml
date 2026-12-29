@@ -11,6 +11,8 @@
     <url>https://github.com/contentstack/contentstack-management-java/</url>
 
     <properties>
+        <!-- Same as before for releases; the pull request check sets these to false -->
+        <maven.test.failure.ignore>true</maven.test.failure.ignore>
         <sdk.version>1.1.1</sdk.version>
         <maven.compiler.target>9</maven.compiler.target>
         <maven.compiler.source>9</maven.compiler.source>
@@ -189,7 +191,7 @@
                 <version>3.0.0-M5</version>
                 <configuration>
                     <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
-                    <testFailureIgnore>true</testFailureIgnore>
+                    <testFailureIgnore>${maven.test.failure.ignore}</testFailureIgnore>
                 </configuration>
             </plugin>
             <plugin>
